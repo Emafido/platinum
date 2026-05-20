@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Platinum Massage Spa — Victoria Island, Lagos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:       #0C0A08;
+    --bg2:      #141109;
+    --bg3:      #1C1710;
+    --gold:     #C8945A;
+    --gold-lt:  #E2B97A;
+    --cream:    #F0E2CC;
+    --cream-dim:#B8A48A;
+    --text:     #EDE0CC;
+    --muted:    #8A7A64;
+    --border:   rgba(200,148,90,0.18);
+    --serif:    'Cormorant Garamond', Georgia, serif;
+    --sans:     'DM Sans', system-ui, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.4rem 4rem;
+    transition: background 0.4s, padding 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(12,10,8,0.92);
+    backdrop-filter: blur(12px);
+    padding: 1rem 4rem;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--cream);
+    letter-spacing: 0.12em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--cream-dim);
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold-lt); }
+  .btn-book-nav {
+    background: var(--cream);
+    color: #0C0A08;
+    padding: 0.65rem 1.6rem;
+    border-radius: 2px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+  }
+  .btn-book-nav:hover { background: var(--gold); color: #0C0A08; }
+  .hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; }
+  .hamburger span { width: 24px; height: 1px; background: var(--cream); display: block; }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 4rem 5rem;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom, rgba(12,10,8,0.3) 0%, rgba(12,10,8,0.2) 40%, rgba(12,10,8,0.75) 75%, rgba(12,10,8,1) 100%),
+      radial-gradient(ellipse at 70% 40%, #6B4226 0%, #2A1A0E 50%, #0C0A08 100%);
+  }
+  .hero-bg-img {
+    position: absolute;
+    inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=1600&q=80');
+    background-size: cover;
+    background-position: center 40%;
+    opacity: 0.5;
+    mix-blend-mode: luminosity;
+  }
+  .hero-headline {
+    font-family: var(--serif);
+    font-size: clamp(3.5rem, 9vw, 8.5rem);
+    font-weight: 300;
+    line-height: 0.92;
+    letter-spacing: -0.01em;
+    color: var(--cream);
+    margin-bottom: 0.3rem;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.35s forwards;
+  }
+  .hero-headline em {
+    font-style: italic;
+    color: var(--gold-lt);
+  }
+  .hero-sub {
+    font-size: 0.95rem;
+    color: var(--cream-dim);
+    max-width: 400px;
+    margin-bottom: 2.5rem;
+    margin-top: 1.2rem;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.5s forwards;
+  }
+  .hero-ctas {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.65s forwards;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: #0C0A08;
+    padding: 1rem 2.4rem;
+    border-radius: 2px;
+    font-weight: 500;
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--gold-lt); transform: translateY(-1px); }
+  .btn-ghost {
+    color: var(--cream-dim);
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-bottom: 1px solid var(--muted);
+    padding-bottom: 2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--gold-lt); border-color: var(--gold); }
+
+  .hero-badge {
+    position: absolute;
+    top: 50%;
+    right: 4rem;
+    transform: translateY(-50%);
+    text-align: center;
+    opacity: 0;
+    animation: fadeIn 1s 0.9s forwards;
+  }
+  .hero-badge-num {
+    font-family: var(--serif);
+    font-size: 3.5rem;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .hero-badge-stars {
+    color: var(--gold);
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    margin: 4px 0;
+  }
+  .hero-badge-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .hero-scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    opacity: 0;
+    animation: fadeIn 1s 1.2s forwards;
+  }
+  .hero-scroll-hint span {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s 1.5s infinite;
+  }
+
+  /* ── MARQUEE STRIP ── */
+  .marquee-strip {
+    background: var(--gold);
+    padding: 0.85rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .marquee-inner {
+    display: inline-flex;
+    gap: 3rem;
+    animation: marquee 25s linear infinite;
+  }
+  .marquee-inner span {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #0C0A08;
+  }
+  .marquee-sep { color: rgba(12,10,8,0.4); }
+
+  /* ── SECTION BASE ── */
+  section { padding: 6rem 4rem; }
+  .section-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--cream);
+  }
+  .section-title em { font-style: italic; color: var(--gold-lt); }
+
+  /* ── SERVICES ── */
+  .services { background: var(--bg2); }
+  .services-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 4rem;
+    gap: 2rem;
+  }
+  .services-desc {
+    max-width: 320px;
+    font-size: 0.9rem;
+    color: var(--cream-dim);
+    line-height: 1.8;
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+  }
+  .service-card {
+    background: var(--bg3);
+    padding: 2.5rem;
+    border: 0.5px solid var(--border);
+    transition: border-color 0.3s, transform 0.3s;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s;
+  }
+  .service-card:hover::after { transform: scaleX(1); }
+  .service-card:hover { border-color: rgba(200,148,90,0.4); }
+  .service-num {
+    font-family: var(--serif);
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+  .service-icon {
+    font-size: 2rem;
+    margin-bottom: 1.2rem;
+    opacity: 0.8;
+  }
+  .service-name {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 0.75rem;
+  }
+  .service-desc {
+    font-size: 0.85rem;
+    color: var(--cream-dim);
+    line-height: 1.75;
+    margin-bottom: 1.5rem;
+  }
+  .service-duration {
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* ── SPLIT ABOUT ── */
+  .about { background: var(--bg); padding: 0; }
+  .about-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 560px;
+  }
+  .about-visual {
+    background:
+      linear-gradient(rgba(12,10,8,0.45), rgba(12,10,8,0.45)),
+      url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=900&q=80') center/cover no-repeat;
+    min-height: 400px;
+  }
+  .about-text {
+    background: var(--bg3);
+    padding: 5rem 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-left: 0.5px solid var(--border);
+  }
+  .about-text .section-title { margin-bottom: 1.5rem; }
+  .about-text p {
+    font-size: 0.92rem;
+    color: var(--cream-dim);
+    line-height: 1.85;
+    margin-bottom: 1rem;
+  }
+  .about-stats {
+    display: flex;
+    gap: 2.5rem;
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+    border-top: 0.5px solid var(--border);
+  }
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 2.4rem;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* ── PRICING ── */
+  .pricing { background: var(--bg2); }
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    margin-top: 3.5rem;
+    border: 0.5px solid var(--border);
+  }
+  .pricing-card {
+    padding: 2.8rem 2.2rem;
+    background: var(--bg3);
+    position: relative;
+    transition: background 0.3s;
+  }
+  .pricing-card.featured {
+    background: var(--bg);
+    border: 1px solid var(--gold);
+    margin: -1px;
+    z-index: 2;
+  }
+  .pricing-card.featured::before {
+    content: 'Most Popular';
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--gold);
+    color: #0C0A08;
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+  .plan-name {
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1.2rem;
+  }
+  .plan-price {
+    font-family: var(--serif);
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+  .plan-price sub {
+    font-size: 1rem;
+    vertical-align: top;
+    margin-top: 0.5rem;
+    display: inline-block;
+    color: var(--gold);
+  }
+  .plan-session {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-bottom: 2rem;
+  }
+  .plan-features {
+    list-style: none;
+    margin-bottom: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+  .plan-features li {
+    font-size: 0.85rem;
+    color: var(--cream-dim);
+    padding-left: 1.2rem;
+    position: relative;
+  }
+  .plan-features li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 0.7rem;
+  }
+  .btn-plan {
+    display: block;
+    text-align: center;
+    padding: 0.85rem;
+    border: 0.5px solid var(--gold);
+    color: var(--gold);
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+    border-radius: 2px;
+  }
+  .btn-plan:hover, .pricing-card.featured .btn-plan {
+    background: var(--gold);
+    color: #0C0A08;
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials { background: var(--bg); }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+  .testi-card {
+    background: var(--bg3);
+    border: 0.5px solid var(--border);
+    padding: 2.2rem;
+    border-radius: 2px;
+  }
+  .testi-stars {
+    color: var(--gold);
+    font-size: 0.85rem;
+    letter-spacing: 3px;
+    margin-bottom: 1rem;
+  }
+  .testi-text {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--cream);
+    line-height: 1.65;
+    margin-bottom: 1.5rem;
+  }
+  .testi-name {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ── BOOKING CTA ── */
+  .book-cta {
+    background: var(--bg3);
+    border-top: 0.5px solid var(--border);
+    border-bottom: 0.5px solid var(--border);
+    text-align: center;
+    padding: 6rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .book-cta::before {
+    content: 'PLATINUM';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--serif);
+    font-size: 14vw;
+    font-weight: 300;
+    color: transparent;
+    -webkit-text-stroke: 0.5px rgba(200,148,90,0.07);
+    white-space: nowrap;
+    pointer-events: none;
+    letter-spacing: 0.08em;
+  }
+  .book-cta .section-label { justify-content: center; display: flex; }
+  .book-cta .section-title {
+    margin: 0 auto 1.2rem;
+    max-width: 600px;
+    text-align: center;
+  }
+  .book-cta-desc {
+    font-size: 0.92rem;
+    color: var(--cream-dim);
+    margin-bottom: 2.5rem;
+    position: relative;
+  }
+  .book-cta-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .book-phone {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--cream-dim);
+    text-decoration: none;
+    font-size: 0.88rem;
+    transition: color 0.2s;
+  }
+  .book-phone:hover { color: var(--gold-lt); }
+  .phone-icon {
+    width: 36px; height: 36px;
+    border: 0.5px solid var(--border);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--bg);
+    padding: 3rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 0.5px solid var(--border);
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+  .footer-logo {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--cream);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .footer-logo span { color: var(--gold); }
+  .footer-info {
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-align: center;
+    line-height: 1.8;
+  }
+  .footer-links {
+    display: flex;
+    gap: 1.8rem;
+    list-style: none;
+  }
+  .footer-links a {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--gold-lt); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 1; transform: scaleY(1); }
+    50% { opacity: 0.4; transform: scaleY(0.6); }
+  }
+
+  /* ── REVEAL ON SCROLL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s, transform 0.7s;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.5rem; }
+    nav.scrolled { padding: 0.9rem 1.5rem; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .btn-book-nav { padding: 0.55rem 1.2rem; font-size: 0.72rem; }
+
+    section { padding: 4rem 1.5rem; }
+    .hero { padding: 0 1.5rem 4rem; min-height: 95vh; }
+    .hero-badge { display: none; }
+
+    .services-header { flex-direction: column; align-items: flex-start; }
+    .services-grid { grid-template-columns: 1fr; }
+
+    .about-inner { grid-template-columns: 1fr; }
+    .about-visual { min-height: 260px; }
+    .about-text { padding: 3rem 1.5rem; border-left: none; border-top: 0.5px solid var(--border); }
+    .about-stats { gap: 1.5rem; }
+
+    .pricing-grid { grid-template-columns: 1fr; }
+    .pricing-card.featured { margin: 0; }
+
+    .testimonials-grid { grid-template-columns: 1fr; }
+
+    footer { flex-direction: column; text-align: center; padding: 2.5rem 1.5rem; }
+    .footer-links { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a href="#" class="nav-logo"><span>P</span>latinum Spa</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#book" class="btn-book-nav">Book Now</a></li>
+  </ul>
+  <div class="hamburger" onclick="this.closest('nav').querySelector('ul').style.display = 'flex'">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-bg-img"></div>
+
+  <div class="hero-badge">
+    <div class="hero-badge-num">4.9</div>
+    <div class="hero-badge-stars">★★★★★</div>
+    <div class="hero-badge-label">Victoria Island</div>
+  </div>
+
+  <h1 class="hero-headline">
+    Rest.<br /><em>Restore.</em><br />Platinum.
+  </h1>
+  <p class="hero-sub">Expert therapeutic massage in the heart of Victoria Island. Your body deserves this.</p>
+  <div class="hero-ctas">
+    <a href="#book" class="btn-primary">Book a Session</a>
+    <a href="#services" class="btn-ghost">Explore Treatments</a>
+  </div>
+
+  <div class="hero-scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span>Deep Tissue Massage</span><span class="marquee-sep">✦</span>
+    <span>Swedish Therapy</span><span class="marquee-sep">✦</span>
+    <span>Hot Stone Ritual</span><span class="marquee-sep">✦</span>
+    <span>Couples Massage</span><span class="marquee-sep">✦</span>
+    <span>Reflexology</span><span class="marquee-sep">✦</span>
+    <span>Women-Owned</span><span class="marquee-sep">✦</span>
+    <span>Victoria Island</span><span class="marquee-sep">✦</span>
+    <span>Deep Tissue Massage</span><span class="marquee-sep">✦</span>
+    <span>Swedish Therapy</span><span class="marquee-sep">✦</span>
+    <span>Hot Stone Ritual</span><span class="marquee-sep">✦</span>
+    <span>Couples Massage</span><span class="marquee-sep">✦</span>
+    <span>Reflexology</span><span class="marquee-sep">✦</span>
+    <span>Women-Owned</span><span class="marquee-sep">✦</span>
+    <span>Victoria Island</span><span class="marquee-sep">✦</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header reveal">
+    <div>
+      <p class="section-label">Our Treatments</p>
+      <h2 class="section-title">Expert care,<br /><em>every session</em></h2>
+    </div>
+    <p class="services-desc">
+      Each treatment is tailored to your body's needs by our certified therapists.
+      No rush. No noise. Just deep, intentional restoration.
+    </p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-num">01</div>
+      <div class="service-icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M16 4C12 4 8 7 8 12c0 3 1.5 5.5 4 7l-1 5h10l-1-5c2.5-1.5 4-4 4-7 0-5-4-8-8-8z" stroke="#C8945A" stroke-width="1.2" fill="none"/><path d="M12 12c0-2.2 1.8-4 4-4" stroke="#C8945A" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+      <h3 class="service-name">Swedish Massage</h3>
+      <p class="service-desc">Gentle, flowing strokes that ease muscle tension and improve circulation. The perfect introduction to therapeutic touch.</p>
+      <span class="service-duration">60 – 90 mins</span>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">02</div>
+      <div class="service-icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="10" r="4" stroke="#C8945A" stroke-width="1.2"/><path d="M8 28v-4a8 8 0 0116 0v4" stroke="#C8945A" stroke-width="1.2" stroke-linecap="round"/><path d="M6 18c-2 1-2 4 0 4" stroke="#C8945A" stroke-width="1.2" stroke-linecap="round"/><path d="M26 18c2 1 2 4 0 4" stroke="#C8945A" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+      <h3 class="service-name">Deep Tissue</h3>
+      <p class="service-desc">Targeted pressure on deep muscle layers to release chronic tension, knots, and postural strain. Firm and restorative.</p>
+      <span class="service-duration">60 – 90 mins</span>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">03</div>
+      <div class="service-icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><ellipse cx="16" cy="20" rx="8" ry="5" stroke="#C8945A" stroke-width="1.2"/><ellipse cx="10" cy="15" rx="4" ry="3" stroke="#C8945A" stroke-width="1.2"/><ellipse cx="22" cy="13" rx="5" ry="3.5" stroke="#C8945A" stroke-width="1.2"/><path d="M8 20c0 2 3.6 4 8 4s8-2 8-4" stroke="#C8945A" stroke-width="1.2"/></svg></div>
+      <h3 class="service-name">Hot Stone Ritual</h3>
+      <p class="service-desc">Warmed volcanic stones glide across the body, melting away stress and warming muscles from the inside out. Pure luxury.</p>
+      <span class="service-duration">75 – 90 mins</span>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">04</div>
+      <div class="service-icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M4 20c2-2 4-3 6-2l3 2 3-2c2-1 4 0 6 2" stroke="#C8945A" stroke-width="1.2" stroke-linecap="round"/><path d="M7 14c0-5 5-10 9-10s9 5 9 10" stroke="#C8945A" stroke-width="1.2" stroke-linecap="round"/><path d="M10 26h12" stroke="#C8945A" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+      <h3 class="service-name">Full Body Massage</h3>
+      <p class="service-desc">A complete head-to-toe experience combining multiple techniques. Our signature offering — completely personalised to you.</p>
+      <span class="service-duration">90 – 120 mins</span>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">05</div>
+      <div class="service-icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><ellipse cx="16" cy="24" rx="8" ry="4" stroke="#C8945A" stroke-width="1.2"/><path d="M10 24V14" stroke="#C8945A" stroke-width="1.2" stroke-linecap="round"/><path d="M22 24V14" stroke="#C8945A" stroke-width="1.2" stroke-linecap="round"/><path d="M10 14c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="#C8945A" stroke-width="1.2"/><circle cx="13" cy="17" r="1" fill="#C8945A"/><circle cx="19" cy="17" r="1" fill="#C8945A"/><circle cx="16" cy="20" r="1" fill="#C8945A"/></svg></div>
+      <h3 class="service-name">Reflexology</h3>
+      <p class="service-desc">Precise pressure on reflex points of the feet to stimulate healing across the whole body. Surprisingly powerful.</p>
+      <span class="service-duration">45 – 60 mins</span>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">06</div>
+      <div class="service-icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><circle cx="10" cy="9" r="3" stroke="#C8945A" stroke-width="1.2"/><circle cx="22" cy="9" r="3" stroke="#C8945A" stroke-width="1.2"/><path d="M4 26v-3a6 6 0 0112 0v3" stroke="#C8945A" stroke-width="1.2" stroke-linecap="round"/><path d="M16 26v-3a6 6 0 0112 0v3" stroke="#C8945A" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+      <h3 class="service-name">Couples Session</h3>
+      <p class="service-desc">Side-by-side relaxation in our private suite. Shared experience, individual treatments. Perfect for a meaningful outing.</p>
+      <span class="service-duration">60 – 90 mins</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-visual"></div>
+    <div class="about-text reveal">
+      <p class="section-label">About Platinum</p>
+      <h2 class="section-title">A sanctuary<br /><em>built for you</em></h2>
+      <p>Tucked into Mabogunje Road in Victoria Island, Platinum Massage Spa is a women-owned wellness space designed around one idea: your body deserves expert, unhurried attention.</p>
+      <p>Our therapists are trained in both traditional and modern massage disciplines. We don't rush sessions. We don't script your experience. Every visit is shaped around what you actually need.</p>
+      <div class="about-stats">
+        <div>
+          <div class="stat-num">4.9</div>
+          <div class="stat-label">Google Rating</div>
+        </div>
+        <div>
+          <div class="stat-num">33+</div>
+          <div class="stat-label">Verified Reviews</div>
+        </div>
+        <div>
+          <div class="stat-num">VI</div>
+          <div class="stat-label">Victoria Island</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="reveal">
+    <p class="section-label">Session Packages</p>
+    <h2 class="section-title">Choose your<br /><em>experience</em></h2>
+  </div>
+  <div class="pricing-grid reveal">
+    <div class="pricing-card">
+      <p class="plan-name">Essential</p>
+      <div class="plan-price"><sub>₦</sub>18,000</div>
+      <p class="plan-session">60-minute session</p>
+      <ul class="plan-features">
+        <li>Swedish or Deep Tissue</li>
+        <li>Certified therapist</li>
+        <li>Quiet private room</li>
+        <li>Complimentary water</li>
+      </ul>
+      <a href="#book" class="btn-plan">Book This</a>
+    </div>
+    <div class="pricing-card featured">
+      <p class="plan-name">Signature</p>
+      <div class="plan-price"><sub>₦</sub>28,000</div>
+      <p class="plan-session">90-minute session</p>
+      <ul class="plan-features">
+        <li>Full body + hot stones</li>
+        <li>Personalised pressure</li>
+        <li>Aromatherapy oils</li>
+        <li>Complimentary herbal tea</li>
+        <li>Priority booking</li>
+      </ul>
+      <a href="#book" class="btn-plan">Book This</a>
+    </div>
+    <div class="pricing-card">
+      <p class="plan-name">Platinum Ritual</p>
+      <div class="plan-price"><sub>₦</sub>45,000</div>
+      <p class="plan-session">120-minute session</p>
+      <ul class="plan-features">
+        <li>Everything in Signature</li>
+        <li>Reflexology add-on</li>
+        <li>Private couples suite</li>
+        <li>Skin care consultation</li>
+        <li>Robe &amp; towels included</li>
+      </ul>
+      <a href="#book" class="btn-plan">Book This</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="reviews">
+  <div class="reveal">
+    <p class="section-label">Client Reviews</p>
+    <h2 class="section-title">What people<br /><em>are saying</em></h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Amazing session at this spa. Wonderful ambience, excellent service. I'll definitely be back for more."</p>
+      <p class="testi-name">Anna · 6 months ago</p>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"The massage was very nice, the therapist was professional and well-behaved. I enjoyed my service — love to come in again."</p>
+      <p class="testi-name">Aishat Ajoke · 9 months ago</p>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"I enjoyed my massage here. The environment was serene and the experience was completely relaxing. Highly recommend."</p>
+      <p class="testi-name">Chidera Emmanuella · 6 months ago</p>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING CTA -->
+<section class="book-cta" id="book">
+  <p class="section-label">Reserve Your Session</p>
+  <h2 class="section-title reveal">Your rest<br /><em>is waiting</em></h2>
+  <p class="book-cta-desc reveal">Open daily · 10 AM – 11 PM · 4 Mabogunje Road, Victoria Island</p>
+  <div class="book-cta-actions reveal">
+    <a href="tel:07067213171" class="btn-primary" style="display:flex;align-items:center;gap:0.6rem;">
+      📞 Call to Book · 0706 721 3171
+    </a>
+    <a href="https://wa.me/2347067213171?text=Hi%2C%20I%27d%20like%20to%20book%20a%20session%20at%20Platinum%20Massage%20Spa" class="book-phone" target="_blank" rel="noopener">
+      <span class="phone-icon">💬</span>
+      WhatsApp Us
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo"><span>P</span>latinum Massage Spa</div>
+  <div class="footer-info">
+    4 Mabogunje Road, Victoria Island, Lagos<br />
+    © 2025 Platinum Massage Spa · Women-Owned
+  </div>
+  <ul class="footer-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#book">Book</a></li>
+  </ul>
+</footer>
+
+<script>
+  const nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
